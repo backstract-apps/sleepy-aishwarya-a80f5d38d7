@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: sleepy-aishwarya-a80f5d38d7-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-2-backstractelb-cb4ba8-coll-4fa9e316d0344548a17082b82c9188c1/ # e.g. /infallible-naveen-... sleepy-aishwarya-a80f5d38d7/
+  scaleTargetRef:
+    name: sleepy-aishwarya-a80f5d38d7-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: sleepy-aishwarya-a80f5d38d7-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
